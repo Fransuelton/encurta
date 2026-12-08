@@ -1,0 +1,6 @@
+{
+  "version": "1",
+  "name": "encurta",
+  "type": "collection",
+  "ignore": ["node_modules", ".git"]
+}

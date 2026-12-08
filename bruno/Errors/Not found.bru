@@ -1,0 +1,18 @@
+meta {
+  name: Not found
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/links/nao-existe
+  body: none
+  auth: none
+}
+
+tests {
+  test("404 em JSON", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.error).to.equal("link não encontrado");
+  });
+}

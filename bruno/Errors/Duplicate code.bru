@@ -1,0 +1,28 @@
+meta {
+  name: Duplicate code
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/links
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url": "https://example.com",
+    "code": "{{code}}"
+  }
+}
+
+tests {
+  test("409 quando o código já existe", function () {
+    expect(res.status).to.equal(409);
+  });
+}
+
+docs {
+  Depende de "Links / Create link (custom code)" ter rodado antes, pois reutiliza o `{{code}}`.
+}

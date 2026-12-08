@@ -1,0 +1,19 @@
+meta {
+  name: Redirect
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/{{code}}
+  body: none
+  auth: none
+}
+
+docs {
+  Responde `302` com o header `Location` apontando para a URL original, e soma 1 em `clicks`.
+
+  O Bruno segue redirects por padrão, então a resposta exibida aqui é a da página de destino. Para ver o `302` cru, use `curl -i` ou desative "Follow redirects" nas configurações.
+
+  Rode "Get link" depois deste para ver o contador aumentar.
+}

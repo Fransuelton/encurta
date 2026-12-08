@@ -1,0 +1,28 @@
+meta {
+  name: Create link (generated code)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/links
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) bru.setVar("generatedCode", res.body.code);
+}
+
+tests {
+  test("201 com código de 7 caracteres", function () {
+    expect(res.status).to.equal(201);
+    expect(res.body.code).to.match(/^[A-Za-z0-9]{7}$/);
+  });
+}

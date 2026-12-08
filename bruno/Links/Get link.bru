@@ -1,0 +1,23 @@
+meta {
+  name: Get link
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/links/{{code}}
+  body: none
+  auth: none
+}
+
+tests {
+  test("200 com os dados do link", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.code).to.equal(bru.getVar("code"));
+    expect(res.body.url).to.equal("https://example.com/");
+  });
+}
+
+docs {
+  Note a `url` com `/` no final: o servidor normaliza com `new URL().href`.
+}

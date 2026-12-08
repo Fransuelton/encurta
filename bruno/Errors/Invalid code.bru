@@ -1,0 +1,24 @@
+meta {
+  name: Invalid code
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/links
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url": "https://example.com",
+    "code": "links"
+  }
+}
+
+tests {
+  test("422 para código reservado", function () {
+    expect(res.status).to.equal(422);
+  });
+}

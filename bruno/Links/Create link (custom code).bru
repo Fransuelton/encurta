@@ -1,0 +1,39 @@
+meta {
+  name: Create link (custom code)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/links
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "url": "https://fransuelton.dev",
+    "code": "{{code}}"
+  }
+}
+
+script:pre-request {
+  // Código único a cada execução, para a collection poder rodar várias vezes.
+  bru.setVar("code", "demo-" + Date.now().toString(36));
+}
+
+tests {
+  test("201 Created com Location e short_url", function () {
+    expect(res.status).to.equal(201);
+    expect(res.headers.location).to.equal("/links/" + bru.getVar("code"));
+    expect(res.body.code).to.equal(bru.getVar("code"));
+    expect(res.body.clicks).to.equal("0");
+    expect(res.body.short_url).to.contain(bru.getVar("code"));
+  });
+}
+
+docs {
+  Cria um link com código escolhido. Os demais requests usam a variável `{{code}}` definida aqui.
+  
+  Obs.: `clicks` vem como string ("0") porque é `bigint` no Postgres e o driver `pg` não converte para number, para não perder precisão.
+}
